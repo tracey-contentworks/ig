@@ -1076,12 +1076,12 @@
 
     <div class="price-box">
       <span class="price-lbl">No Crying IG · Trọn gói</span>
-      <div class="price-num" id="gia-nay">2.500.000đ</div>
-      <p class="price-note" style="margin-bottom: 0;"><span id="gia-tuan">Giá tuần này</span> · Một lần duy nhất</p>
+      <div class="price-num" id="gia-nay">2.200.000đ</div>
+      <p class="price-note" style="margin-bottom: 0;"><span id="gia-tuan">Giá hôm nay 02/11</span> · Một lần duy nhất</p>
     </div>
 
     <div class="ladder" id="bang-tuan">
-<div class="ladder-row now"><span class="ladder-when"><span class="ladder-now-tag">tuần này</span>tới 08/11</span><span class="ladder-right"><span class="ladder-price">2.500.000đ</span></span></div><div class="ladder-row next"><span class="ladder-when"><span class="ladder-now-tag">tuần sau</span>09/11</span><span class="ladder-right"><span class="ladder-step">+100k</span><span class="ladder-price">2.600.000đ</span></span></div><div class="ladder-gap">mỗi tuần nhích lên 100.000đ</div><div class="ladder-row final"><span class="ladder-when"><span class="ladder-now-tag">cao nhất</span>23/11 tới 30/11</span><span class="ladder-right"><span class="ladder-price">2.800.000đ</span></span></div>
+<div class="ladder-row now"><span class="ladder-when"><span class="ladder-now-tag">hôm nay</span>02/11</span><span class="ladder-right"><span class="ladder-price">2.200.000đ</span></span></div><div class="ladder-row next"><span class="ladder-when"><span class="ladder-now-tag">ngày mai</span>03/11</span><span class="ladder-right"><span class="ladder-step">+100k</span><span class="ladder-price">2.300.000đ</span></span></div><div class="ladder-gap">mỗi ngày tăng thêm 100.000đ</div><div class="ladder-row final"><span class="ladder-when"><span class="ladder-now-tag">ngày cuối</span>30/11</span><span class="ladder-right"><span class="ladder-price">5.000.000đ</span></span></div>
     </div>
     <div class="ladder-close"><span>Sau 30/11</span><b>Đóng khoá</b></div>
 
@@ -1102,7 +1102,7 @@
       </ul>
     </div>
 
-    <p style="text-align: center; margin-top: 24px; font-size: 14px; color: rgba(248,247,245,0.42);"><span id="ads-compare">2,5 triệu = chưa tới 4 tiếng chạy cái ads ở trên.</span><br>Khác là ads hết tiền thì hết reach. Còn kênh tự viral là tài sản, không ai lấy lại được.</p>
+    <p style="text-align: center; margin-top: 24px; font-size: 14px; color: rgba(248,247,245,0.42);"><span id="ads-compare">2,2 triệu = chưa tới 3 tiếng chạy cái ads ở trên.</span><br>Khác là ads hết tiền thì hết reach. Còn kênh tự viral là tài sản, không ai lấy lại được.</p>
   </div>
 </div>
 
@@ -1184,7 +1184,7 @@
       <div class="payment-info">
         <div class="payment-row">
           <span class="payment-key">Số tiền</span>
-          <span class="payment-val" style="color: var(--accent);" id="pay-amount">2.500.000đ<br><span style="font-size: 12px; font-weight: 400; color: rgba(248,247,245,0.45);">giá tuần này</span></span>
+          <span class="payment-val" style="color: var(--accent);" id="pay-amount">2.200.000đ<br><span style="font-size: 12px; font-weight: 400; color: rgba(248,247,245,0.45);">giá hôm nay 02/11</span></span>
         </div>
         <div class="payment-row">
           <span class="payment-key">Nội dung CK</span>
@@ -1208,50 +1208,40 @@
 </script>
 
 <script>
-// ===== Giá theo tuần: tới 08/11 = 2.500.000đ, mỗi thứ hai +100.000đ, mức cuối 2.800.000đ chạy 23/11 tới 30/11 rồi dừng =====
-var GIA = { base: 2500000, step: 100000, soTuan: 4, showPast: 2 };
-var MOC = Date.UTC(2026, 10, 9);   // thứ hai 09/11/2026, ngày giá lên tuần 2
-var KET = '30/11';                 // hết 30/11 là đóng khoá
-var HET = Date.UTC(2026, 11, 1);   // từ 01/12 trở đi: đóng khoá
+// ===== Giá theo ngày: 02/11 = 2.200.000đ, mỗi ngày +100.000đ, 30/11 = 5.000.000đ rồi đóng khoá =====
+var GIA = { y: 2026, m: 11, dStart: 2, dEnd: 30, base: 2200000, step: 100000, showPast: 5 };
 
 function giaFmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + 'đ'; }
-function giaTien(t) { return GIA.base + GIA.step * (t - 1); }
+function giaDay(d) { return (d < 10 ? '0' + d : d) + '/' + (GIA.m < 10 ? '0' + GIA.m : GIA.m); }
+function giaTien(d) { return GIA.base + GIA.step * (d - GIA.dStart); }
 
-// số tuần hiện tại theo giờ Việt Nam, kẹp trong 1..soTuan
-function giaTuanNay(now) {
+// ngày hôm nay theo giờ Việt Nam, trả về số ngày trong tháng 11 (có thể <2 hoặc >30)
+function giaHomNay(now) {
   var vn = new Date(now.getTime() + 7 * 3600 * 1000);
-  var hnay = Date.UTC(vn.getUTCFullYear(), vn.getUTCMonth(), vn.getUTCDate());
-  var t = 2 + Math.floor((hnay - MOC) / 604800000);
-  return Math.min(Math.max(t, 1), GIA.soTuan);
+  var dau = Date.UTC(GIA.y, GIA.m - 1, 1);
+  var nay = Date.UTC(vn.getUTCFullYear(), vn.getUTCMonth(), vn.getUTCDate());
+  return 1 + Math.round((nay - dau) / 86400000);
 }
 
-// nhãn ngày của một tuần: tuần 1 là "tới 08/11", tuần cuối là "từ 07/12", giữa là ngày bắt đầu
-function giaNhan(t) {
-  var hai = function (ms) {
-    var d = new Date(ms);
-    var dd = d.getUTCDate(), mm = d.getUTCMonth() + 1;
-    return (dd < 10 ? '0' + dd : dd) + '/' + (mm < 10 ? '0' + mm : mm);
-  };
-  if (t <= 1) return 'tới ' + hai(MOC - 86400000);
-  var batDau = MOC + (t - 2) * 604800000;
-  if (t === GIA.soTuan) return hai(batDau) + ' tới ' + KET;
-  return hai(batDau);
-}
-
-function giaRow(cls, tag, t, chip) {
+function giaRow(cls, tag, d, chip) {
   return '<div class="ladder-row ' + cls + '">' +
-    '<span class="ladder-when"><span class="' + (cls === 'past' ? 'ladder-past-tag' : 'ladder-now-tag') + '">' + tag + '</span>' + giaNhan(t) + '</span>' +
+    '<span class="ladder-when"><span class="' + (cls === 'past' ? 'ladder-past-tag' : 'ladder-now-tag') + '">' + tag + '</span>' + giaDay(d) + '</span>' +
     '<span class="ladder-right">' + (chip ? '<span class="ladder-step">' + chip + '</span>' : '') +
-    '<span class="ladder-price">' + giaFmt(giaTien(t)) + '</span></span></div>';
+    '<span class="ladder-price">' + giaFmt(giaTien(d)) + '</span></span></div>';
 }
 
-function giaRender(t) {
-  var e = GIA.soTuan, html = '';
-  for (var p = Math.max(1, t - GIA.showPast); p < t; p++) html += giaRow('past', 'đã qua', p);
-  html += giaRow('now', t === e ? 'mức cuối' : 'tuần này', t);
-  if (t + 1 <= e) html += giaRow(t + 1 === e ? 'final' : 'next', t + 1 === e ? 'cao nhất' : 'tuần sau', t + 1, '+100k');
-  if (t + 2 < e) html += '<div class="ladder-gap">mỗi tuần nhích lên 100.000đ</div>';
-  if (t + 1 < e) html += giaRow('final', 'cao nhất', e);
+function giaRender(nay) {
+  var s = GIA.dStart, e = GIA.dEnd, html = '';
+  var t = Math.max(nay, s);
+  if (nay > e) {                                     // đã đóng khoá: gạch mấy ngày cuối
+    for (var d = Math.max(s, e - GIA.showPast + 1); d <= e; d++) html += giaRow('past', 'đã hết', d);
+    return html;
+  }
+  for (var p = Math.max(s, t - GIA.showPast); p < t; p++) html += giaRow('past', 'đã hết', p);
+  html += giaRow('now', 'hôm nay', t);
+  if (t + 1 <= e) html += giaRow(t + 1 === e ? 'final' : 'next', t + 1 === e ? 'ngày cuối' : 'ngày mai', t + 1, '+100k');
+  if (t + 2 < e) html += '<div class="ladder-gap">mỗi ngày tăng thêm 100.000đ</div>';
+  if (t + 1 < e) html += giaRow('final', 'ngày cuối', e);
   return html;
 }
 
@@ -1259,24 +1249,24 @@ function giaRender(t) {
   // ?ngay=2026-11-20 để xem trước giá của một ngày bất kỳ
   var q = new URLSearchParams(location.search).get('ngay');
   var now = q ? new Date(q + 'T12:00:00+07:00') : new Date();
-  var t = giaTuanNay(now);
-  var tien = giaTien(t);
+  var nay = giaHomNay(now);
+  var d = Math.min(Math.max(nay, GIA.dStart), GIA.dEnd);
+  var tien = giaTien(d);
 
-  document.getElementById('bang-tuan').innerHTML = giaRender(t);
+  document.getElementById('bang-tuan').innerHTML = giaRender(nay);
+  document.getElementById('gia-nay').textContent = giaFmt(tien);
 
-  var vn = new Date(now.getTime() + 7 * 3600 * 1000);
-  if (Date.UTC(vn.getUTCFullYear(), vn.getUTCMonth(), vn.getUTCDate()) >= HET) {
+  if (nay > GIA.dEnd) {
     document.getElementById('pay-open').hidden = true;
     document.getElementById('pay-closed').hidden = false;
     document.getElementById('gia-tuan').textContent = 'Khoá đã đóng sau 30/11';
     document.getElementById('ads-compare').textContent = 'Khoá đã đóng sau 30/11.';
-    document.getElementById('gia-nay').textContent = giaFmt(tien);
     return;
   }
-  document.getElementById('gia-nay').textContent = giaFmt(tien);
-  document.getElementById('gia-tuan').textContent = t === GIA.soTuan ? 'Mức cuối, không tăng nữa' : 'Giá tuần này';
+
+  document.getElementById('gia-tuan').textContent = 'Giá hôm nay ' + giaDay(d);
   document.getElementById('pay-amount').innerHTML = giaFmt(tien) +
-    '<br><span style="font-size: 12px; font-weight: 400; color: rgba(248,247,245,0.45);">giá tuần này</span>';
+    '<br><span style="font-size: 12px; font-weight: 400; color: rgba(248,247,245,0.45);">giá hôm nay ' + giaDay(d) + '</span>';
   document.getElementById('ads-compare').textContent =
     String(tien / 1e6).replace('.', ',') + ' triệu = chưa tới ' + Math.ceil(tien / (18339491 / 24)) + ' tiếng chạy cái ads ở trên.';
 })();
