@@ -1076,8 +1076,8 @@
 
     <div class="price-box">
       <span class="price-lbl">No Crying IG · Trọn gói</span>
-      <div class="price-num" id="gia-nay">2.200.000đ</div>
-      <p class="price-note" style="margin-bottom: 0;"><span id="gia-tuan">Giá hôm nay 02/11</span> · Một lần duy nhất</p>
+      <div class="price-num" id="gia-nay">2.800.000đ</div>
+      <p class="price-note" style="margin-bottom: 0;"><span id="gia-tuan">Giá hôm nay 28/11</span> · Một lần duy nhất</p>
     </div>
 
     <div class="ladder" id="bang-tuan">
@@ -1102,7 +1102,7 @@
       </ul>
     </div>
 
-    <p style="text-align: center; margin-top: 24px; font-size: 14px; color: rgba(248,247,245,0.42);"><span id="ads-compare">2,2 triệu = chưa tới 3 tiếng chạy cái ads ở trên.</span><br>Khác là ads hết tiền thì hết reach. Còn kênh tự viral là tài sản, không ai lấy lại được.</p>
+    <p style="text-align: center; margin-top: 24px; font-size: 14px; color: rgba(248,247,245,0.42);"><span id="ads-compare">2,8 triệu = chưa tới 4 tiếng chạy cái ads ở trên.</span><br>Khác là ads hết tiền thì hết reach. Còn kênh tự viral là tài sản, không ai lấy lại được.</p>
   </div>
 </div>
 
@@ -1184,7 +1184,7 @@
       <div class="payment-info">
         <div class="payment-row">
           <span class="payment-key">Số tiền</span>
-          <span class="payment-val" style="color: var(--accent);" id="pay-amount">2.200.000đ<br><span style="font-size: 12px; font-weight: 400; color: rgba(248,247,245,0.45);">giá hôm nay 02/11</span></span>
+          <span class="payment-val" style="color: var(--accent);" id="pay-amount">2.800.000đ<br><span style="font-size: 12px; font-weight: 400; color: rgba(248,247,245,0.45);">giá hôm nay 28/11</span></span>
         </div>
         <div class="payment-row">
           <span class="payment-key">Nội dung CK</span>
@@ -1208,8 +1208,8 @@
 </script>
 
 <script>
-// ===== Giá theo ngày: 02/11 = 2.200.000đ, mỗi ngày +100.000đ, 30/11 = 5.000.000đ rồi đóng khoá =====
-var GIA = { y: 2026, m: 11, dStart: 2, dEnd: 30, base: 2200000, step: 100000, showPast: 5 };
+// ===== Giá theo ngày: 10/11 = 1.000.000đ, mỗi ngày +100.000đ, 28/11 = 2.800.000đ, 30/11 = 3.000.000đ rồi đóng khoá =====
+var GIA = { y: 2026, m: 11, dStart: 10, dEnd: 30, base: 1000000, step: 100000, showPast: 5 };
 
 function giaFmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + 'đ'; }
 function giaDay(d) { return (d < 10 ? '0' + d : d) + '/' + (GIA.m < 10 ? '0' + GIA.m : GIA.m); }
