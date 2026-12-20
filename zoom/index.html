@@ -1101,13 +1101,13 @@
     </div>
 
     <div class="ladder" id="bang-tuan">
-<div class="ladder-row past"><span class="ladder-when"><span class="ladder-past-tag">chưa mở</span>16/12</span><span class="ladder-right"><span class="ladder-price">Chưa mở bán</span></span></div><div class="ladder-row past"><span class="ladder-when"><span class="ladder-past-tag">chưa mở</span>17/12</span><span class="ladder-right"><span class="ladder-price">Chưa mở bán</span></span></div><div class="ladder-row past"><span class="ladder-when"><span class="ladder-past-tag">chưa mở</span>18/12</span><span class="ladder-right"><span class="ladder-price">Chưa mở bán</span></span></div><div class="ladder-row past"><span class="ladder-when"><span class="ladder-past-tag">chưa mở</span>19/12</span><span class="ladder-right"><span class="ladder-price">Chưa mở bán</span></span></div><div class="ladder-row now"><span class="ladder-when"><span class="ladder-now-tag">hôm nay</span>20/12</span><span class="ladder-right"><span class="ladder-price">2.500.000đ</span></span></div><div class="ladder-row next"><span class="ladder-when"><span class="ladder-now-tag">ngày mai</span>21/12</span><span class="ladder-right"><span class="ladder-step">+100k</span><span class="ladder-price">2.600.000đ</span></span></div><div class="ladder-gap">mỗi ngày tăng thêm 100.000đ</div><div class="ladder-row final"><span class="ladder-when"><span class="ladder-now-tag">ngày cuối</span>31/12</span><span class="ladder-right"><span class="ladder-price">3.600.000đ</span></span></div>
+<div class="ladder-row now"><span class="ladder-when"><span class="ladder-now-tag">hôm nay</span>20/12</span><span class="ladder-right"><span class="ladder-price">2.500.000đ</span></span></div><div class="ladder-row next"><span class="ladder-when"><span class="ladder-now-tag">ngày mai</span>21/12</span><span class="ladder-right"><span class="ladder-step">+100k</span><span class="ladder-price">2.600.000đ</span></span></div><div class="ladder-gap">mỗi ngày tăng thêm 100.000đ</div><div class="ladder-row final"><span class="ladder-when"><span class="ladder-now-tag">ngày cuối</span>31/12</span><span class="ladder-right"><span class="ladder-price">3.600.000đ</span></span></div>
     </div>
     <div class="ladder-close"><span>Sau 31/12</span><b>Đóng khoá</b></div>
 
     <div class="why-close">
-      <p>Coaching không phải công việc chính của mình.</p>
-      <p>Hết ngày 31/12 mình đóng khoá và ngưng nhận luôn.</p>
+      <p>Coaching không phải là công việc chính của mình. Sang năm, mình sẽ không có đủ thời gian để gặp riêng từng bạn như bây giờ.</p>
+      <p>Vậy nên hết ngày 31/12, mình sẽ đóng khoá và ngưng nhận coaching 1-1 luôn.</p>
     </div>
 
     <div class="price-box" style="margin-top: 40px;">
@@ -1258,10 +1258,8 @@ function giaRowCu(ngay, tien) {
 function giaRender(nay) {
   var s = GIA.dStart, e = GIA.dEnd, html = '';
   var t = Math.max(nay, s);
-  // 16-19/12 khoá chưa mở nên không ghi giá; từ 20/12 gạch giá đã bán thật
-  var cu = [16, 17, 18, 19].map(function (x) {
-    return '<div class="ladder-row past"><span class="ladder-when"><span class="ladder-past-tag">chưa mở</span>' + x + '/12</span><span class="ladder-right"><span class="ladder-price">Chưa mở bán</span></span></div>';
-  });
+  // chỉ gạch giá đã bán thật, từ 20/12
+  var cu = [];
   for (var p = s; p < t && p <= e; p++) cu.push(giaRowCu(giaDay(p), giaTien(p)));
   html += cu.slice(-GIA.showPast).join('');
   if (nay > e) return html;
