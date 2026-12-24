@@ -39,6 +39,7 @@
   var hop = '<span class="price-lbl">No Crying IG · Ưu đãi Noel</span>' +
     '<div style="font-size:20px;color:rgba(248,247,245,0.4);text-decoration:line-through;margin:10px 0 2px;">' + fmt(giaGoc) + '</div>' +
     '<div class="price-num" style="color:var(--accent);">' + fmt(GIA_NOEL) + '</div>' +
+    '<p style="font-size:14px;line-height:1.6;color:rgba(248,247,245,0.75);margin:14px 0 10px;">Con số này lấy từ ngày 24/12 viết ngược lại: 2412 thành 2142. Quà Noel nhỏ của mình.</p>' +
     '<p class="price-note" style="margin-bottom:0;">Giảm hơn ' + pt + '% · Tới hết 25/12 · Một lần duy nhất</p>';
   var cu = document.querySelector('.price-box .price-num');
   if (cu) {
@@ -59,6 +60,46 @@
   var amt = document.getElementById('pay-amount') || document.querySelector('.payment-val[style*="accent"]');
   if (amt) amt.innerHTML = fmt(GIA_NOEL) +
     '<br><span style="font-size: 12px; font-weight: 400; color: rgba(248,247,245,0.45);">ưu đãi Noel tới hết 25/12</span>';
+
+  // 3b. nút gửi bill qua Instagram
+  if (open && !document.getElementById('noel-ig')) {
+    var ig = document.createElement('a');
+    ig.id = 'noel-ig';
+    ig.href = 'https://ig.me/m/tracey.contentworks';
+    ig.target = '_blank'; ig.rel = 'noopener';
+    ig.textContent = 'Gửi bill cho mình qua Instagram';
+    ig.style.cssText = 'display:block;margin:18px auto 0;max-width:320px;text-align:center;padding:14px 18px;border-radius:999px;background:var(--accent);color:#000;font-weight:700;font-size:15px;text-decoration:none;';
+    open.appendChild(ig);
+  }
+
+  // 3c. thanh ưu đãi dính cuối màn hình + đếm ngược tới 23:59 25/12
+  var bar = document.createElement('div');
+  bar.id = 'noel-bar';
+  bar.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#111;border-top:1px solid var(--accent);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;font-family:inherit;color:#f8f7f5;box-shadow:0 -6px 20px rgba(0,0,0,.5);transition:transform .25s;';
+  bar.innerHTML = '<div style="flex:1;min-width:0;line-height:1.35;">' +
+    '<div style="font-size:12px;color:rgba(248,247,245,0.6);">Noel 24/12 viết ngược · <s>' + fmt(giaGoc) + '</s></div>' +
+    '<div style="font-size:18px;font-weight:700;color:var(--accent);">' + fmt(GIA_NOEL) + ' <span id="noel-dem" style="font-size:12px;font-weight:500;color:rgba(248,247,245,0.75);"></span></div></div>' +
+    '<a href="#" id="noel-btn" style="flex:none;background:var(--accent);color:#000;font-weight:700;font-size:14px;padding:11px 16px;border-radius:999px;text-decoration:none;">Đăng ký</a>';
+  document.body.appendChild(bar);
+  document.body.style.paddingBottom = '80px';
+  var dich = document.getElementById('thanh-toan') || open;
+  document.getElementById('noel-btn').addEventListener('click', function (e) {
+    e.preventDefault();
+    if (dich) dich.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  if (dich && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      es.forEach(function (x) { bar.style.transform = x.isIntersecting ? 'translateY(110%)' : ''; });
+    }).observe(dich);
+  }
+  var dem = document.getElementById('noel-dem');
+  function chay() {
+    var con = HET - (q ? now : new Date());
+    if (con <= 0) { location.reload(); return; }
+    var h = Math.floor(con / 3600000), m = Math.floor(con / 60000) % 60, sg = Math.floor(con / 1000) % 60;
+    dem.textContent = 'còn ' + h + ':' + (m < 10 ? '0' : '') + m + ':' + (sg < 10 ? '0' : '') + sg;
+  }
+  chay(); if (!q) setInterval(chay, 1000);
 
   // 4. câu so sánh với tiền chạy ads
   var cmp = document.getElementById('ads-compare');
