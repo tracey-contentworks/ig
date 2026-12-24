@@ -100,6 +100,34 @@
     e.preventDefault();
     if (dich) dich.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
+  // 3d. GoatCounter (tracey.goatcounter.com): đếm từng bước của khách trên từng link
+  var trang = (location.pathname.replace(/^\/ig\/?/, '').replace(/\/.*$/, '') || 'goc');
+  if (!document.querySelector('script[data-goatcounter]')) {
+    window.goatcounter = window.goatcounter || { path: function () { return location.pathname; } };
+    var gs = document.createElement('script');
+    gs.async = true; gs.src = 'https://gc.zgo.at/count.js';
+    gs.setAttribute('data-goatcounter', 'https://tracey.goatcounter.com/count');
+    document.head.appendChild(gs);
+  }
+  function dem1(ten, lan) {
+    if (q) return; // đang xem thử bằng ?ngay= thì không đếm
+    lan = lan || 0;
+    if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+      window.goatcounter.count({ path: 'noel-' + ten + '-' + trang, title: 'Noel ' + ten + ' · ' + trang, event: true });
+    } else if (lan < 30) { setTimeout(function () { dem1(ten, lan + 1); }, 500); }
+  }
+  dem1('xem');
+  document.getElementById('noel-btn').addEventListener('click', function () { dem1('bam-dang-ky'); });
+  var igb = document.getElementById('noel-ig');
+  if (igb) igb.addEventListener('click', function () { dem1('gui-bill'); });
+  var qrImg = document.querySelector('img[src="/ig/noel-qr.png"]');
+  if (qrImg && 'IntersectionObserver' in window) {
+    var thayQR = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { dem1('thay-qr'); thayQR.disconnect(); } });
+    }, { threshold: 0.5 });
+    thayQR.observe(qrImg);
+  }
+
   var dem = document.querySelectorAll('.noel-dem');
   function chay() {
     var con = HET - (q ? now : new Date());
