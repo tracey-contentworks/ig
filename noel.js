@@ -8,6 +8,8 @@
   var me = document.currentScript;
   var goc = me && me.getAttribute('data-goc');
   var trangDaXoa = me && me.getAttribute('data-da-xoa') === '1';
+  // /ig/zoom?v=2 có khách mới đăng ký: giữ nguyên, không giảm giá
+  if (me && me.getAttribute('data-bo-qua-v2') === '1' && new URLSearchParams(location.search).get('v') === '2') return;
 
   if (now >= HET) {
     if (trangDaXoa) location.replace('/ig/404/');
@@ -35,17 +37,10 @@
     if (/giá tăng|đóng khoá|đóng đăng ký|ngưng nhận|chỉ mở tới/i.test(p.textContent) && !p.querySelector('.price-num')) an(p);
   });
 
-  var DONG_HO = '<div style="margin:16px auto 14px;padding:12px 10px;border:1px solid var(--accent);border-radius:14px;max-width:320px;text-align:center;">' +
-    '<div style="font-size:12px;letter-spacing:.06em;color:rgba(248,247,245,0.6);">ƯU ĐÃI KẾT THÚC SAU</div>' +
-    '<div class="noel-dem" style="font-size:18px;white-space:nowrap;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;margin-top:4px;"></div></div>';
-
   // 2. ô giá Noel ngay dưới tiêu đề "Chi phí."
-  var hop = '<span class="price-lbl">No Crying IG · Ưu đãi Noel</span>' +
-    '<div style="font-size:20px;color:rgba(248,247,245,0.4);text-decoration:line-through;margin:10px 0 2px;">' + fmt(giaGoc) + '</div>' +
+  var hop = '<div style="font-size:20px;color:rgba(248,247,245,0.4);text-decoration:line-through;margin:0 0 2px;">' + fmt(giaGoc) + '</div>' +
     '<div class="price-num" style="color:var(--accent);">' + fmt(GIA_NOEL) + '</div>' +
-    '<p style="font-size:14px;line-height:1.6;color:rgba(248,247,245,0.75);margin:14px 0 10px;">Con số này lấy từ ngày 24/12 viết ngược lại: 2412 thành 2142. Quà Noel nhỏ của mình.</p>' +
-    DONG_HO +
-    '<p class="price-note" style="margin-bottom:0;">Giảm hơn ' + pt + '% · Tới hết 25/12 · Một lần duy nhất</p>';
+    '<p class="price-note" style="margin:10px 0 0;">Ưu đãi Noel · Giảm hơn ' + pt + '% · tới hết 25/12</p>';
   var cu = document.querySelector('.price-box .price-num');
   if (cu) {
     cu.closest('.price-box').innerHTML = hop;
@@ -77,7 +72,6 @@
       '<img src="/ig/noel-qr.png" alt="QR chuyển khoản 2.142.000đ" style="display:block;width:100%;max-width:260px;margin:10px auto 6px;">' +
       '<div style="font-size:15px;font-weight:700;">Số tiền: 2.142.000đ</div>';
     qr.parentNode.replaceChild(the, qr);
-    var dh = document.createElement('div'); dh.innerHTML = DONG_HO; the.parentNode.insertBefore(dh.firstChild, the);
   }
 
   // 3b. nút gửi bill qua Instagram
