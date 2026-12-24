@@ -37,7 +37,7 @@
 
   var DONG_HO = '<div style="margin:16px auto 14px;padding:12px 10px;border:1px solid var(--accent);border-radius:14px;max-width:320px;text-align:center;">' +
     '<div style="font-size:12px;letter-spacing:.06em;color:rgba(248,247,245,0.6);">ƯU ĐÃI KẾT THÚC SAU</div>' +
-    '<div class="noel-dem" style="font-size:20px;white-space:nowrap;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;margin-top:4px;"></div></div>';
+    '<div class="noel-dem" style="font-size:18px;white-space:nowrap;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;margin-top:4px;"></div></div>';
 
   // 2. ô giá Noel ngay dưới tiêu đề "Chi phí."
   var hop = '<span class="price-lbl">No Crying IG · Ưu đãi Noel</span>' +
@@ -111,7 +111,8 @@
     var con = HET - (q ? now : new Date());
     if (con <= 0) { location.reload(); return; }
     var h = Math.floor(con / 3600000), m = Math.floor(con / 60000) % 60, sg = Math.floor(con / 1000) % 60;
-    var txt = h + ' giờ ' + (m < 10 ? '0' : '') + m + ' phút ' + (sg < 10 ? '0' : '') + sg + ' giây';
+    var ng = Math.floor(h / 24); h = h % 24;
+    var txt = (ng ? ng + ' ngày ' : '') + h + ' giờ ' + (m < 10 ? '0' : '') + m + ' phút ' + (sg < 10 ? '0' : '') + sg + ' giây';
     dem.forEach(function (x) { x.textContent = txt; });
   }
   chay(); if (!q) setInterval(chay, 1000);
