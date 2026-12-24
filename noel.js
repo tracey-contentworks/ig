@@ -75,8 +75,7 @@
       '<div style="font-size:16px;font-weight:700;margin-top:6px;">TRAN THI THUY TIEN</div>' +
       '<div style="font-size:15px;margin-top:2px;">0000 1559 167</div>' +
       '<img src="/ig/noel-qr.png" alt="QR chuyển khoản 2.142.000đ" style="display:block;width:100%;max-width:260px;margin:10px auto 6px;">' +
-      '<div style="font-size:15px;font-weight:700;">Số tiền: 2.142.000đ</div>' +
-      '<div style="font-size:12px;color:#666;margin-top:4px;">Quét là ra đúng số tiền, bạn chỉ cần ghi nội dung: IG + sdt</div>';
+      '<div style="font-size:15px;font-weight:700;">Số tiền: 2.142.000đ</div>';
     qr.parentNode.replaceChild(the, qr);
     var dh = document.createElement('div'); dh.innerHTML = DONG_HO; the.parentNode.insertBefore(dh.firstChild, the);
   }
