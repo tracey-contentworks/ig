@@ -598,6 +598,12 @@
   .tbl-row.win .tbl-v { color: var(--accent); }
   .tbl-c { font-size: 14px; color: rgba(248,247,245,0.5); text-align: right; white-space: nowrap; min-width: 128px; }
   .tbl-row.win .tbl-c { color: var(--accent); font-weight: 600; }
+  @media (max-width: 600px) {
+    .tbl-row { grid-template-columns: 1fr auto; gap: 4px 12px; padding: 14px 0; }
+    .tbl-who { grid-column: 1 / -1; font-size: 12px; }
+    .tbl-v { text-align: left; font-size: 24px; }
+    .tbl-c { min-width: 0; font-size: 13px; }
+  }
   .math-say { margin: 26px 0 0; padding-top: 22px; border-top: 1px solid rgba(198,230,92,0.28); }
   .math-say p { font-size: 16px; line-height: 1.6; color: rgba(248,247,245,0.8); margin-bottom: 12px; }
   .math-say p:last-child { margin-bottom: 0; color: var(--accent); font-weight: 500; }
