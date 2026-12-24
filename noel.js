@@ -97,7 +97,7 @@
   bar.id = 'noel-bar';
   bar.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#111;border-top:1px solid var(--accent);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;font-family:inherit;color:#f8f7f5;box-shadow:0 -6px 20px rgba(0,0,0,.5);transition:transform .25s;';
   bar.innerHTML = '<div style="flex:1;min-width:0;line-height:1.35;">' +
-    '<div style="font-size:12px;color:rgba(248,247,245,0.6);">Noel 24/12 viết ngược · <s>' + fmt(giaGoc) + '</s></div>' +
+    '<div style="font-size:12px;color:rgba(248,247,245,0.6);">Ưu đãi Noel · <s>' + fmt(giaGoc) + '</s></div>' +
     '<div style="font-size:18px;font-weight:700;color:var(--accent);">' + fmt(GIA_NOEL) + '</div><div style="font-size:13px;font-weight:600;color:#f8f7f5;">Còn <span class="noel-dem" style="font-variant-numeric:tabular-nums;color:var(--accent);"></span></div></div>' +
     '<a href="#" id="noel-btn" style="flex:none;background:var(--accent);color:#000;font-weight:700;font-size:14px;padding:11px 16px;border-radius:999px;text-decoration:none;">Đăng ký</a>';
   document.body.appendChild(bar);
