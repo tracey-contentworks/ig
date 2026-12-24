@@ -35,11 +35,16 @@
     if (/giá tăng|đóng khoá|đóng đăng ký|ngưng nhận|chỉ mở tới/i.test(p.textContent) && !p.querySelector('.price-num')) an(p);
   });
 
+  var DONG_HO = '<div style="margin:16px auto 14px;padding:12px 10px;border:1px solid var(--accent);border-radius:14px;max-width:320px;text-align:center;">' +
+    '<div style="font-size:12px;letter-spacing:.06em;color:rgba(248,247,245,0.6);">ƯU ĐÃI KẾT THÚC SAU</div>' +
+    '<div class="noel-dem" style="font-size:20px;white-space:nowrap;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;margin-top:4px;"></div></div>';
+
   // 2. ô giá Noel ngay dưới tiêu đề "Chi phí."
   var hop = '<span class="price-lbl">No Crying IG · Ưu đãi Noel</span>' +
     '<div style="font-size:20px;color:rgba(248,247,245,0.4);text-decoration:line-through;margin:10px 0 2px;">' + fmt(giaGoc) + '</div>' +
     '<div class="price-num" style="color:var(--accent);">' + fmt(GIA_NOEL) + '</div>' +
     '<p style="font-size:14px;line-height:1.6;color:rgba(248,247,245,0.75);margin:14px 0 10px;">Con số này lấy từ ngày 24/12 viết ngược lại: 2412 thành 2142. Quà Noel nhỏ của mình.</p>' +
+    DONG_HO +
     '<p class="price-note" style="margin-bottom:0;">Giảm hơn ' + pt + '% · Tới hết 25/12 · Một lần duy nhất</p>';
   var cu = document.querySelector('.price-box .price-num');
   if (cu) {
@@ -73,6 +78,7 @@
       '<div style="font-size:15px;font-weight:700;">Số tiền: 2.142.000đ</div>' +
       '<div style="font-size:12px;color:#666;margin-top:4px;">Quét là ra đúng số tiền, bạn chỉ cần ghi nội dung: IG + sdt</div>';
     qr.parentNode.replaceChild(the, qr);
+    var dh = document.createElement('div'); dh.innerHTML = DONG_HO; the.parentNode.insertBefore(dh.firstChild, the);
   }
 
   // 3b. nút gửi bill qua Instagram
@@ -92,7 +98,7 @@
   bar.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#111;border-top:1px solid var(--accent);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;font-family:inherit;color:#f8f7f5;box-shadow:0 -6px 20px rgba(0,0,0,.5);transition:transform .25s;';
   bar.innerHTML = '<div style="flex:1;min-width:0;line-height:1.35;">' +
     '<div style="font-size:12px;color:rgba(248,247,245,0.6);">Noel 24/12 viết ngược · <s>' + fmt(giaGoc) + '</s></div>' +
-    '<div style="font-size:18px;font-weight:700;color:var(--accent);">' + fmt(GIA_NOEL) + ' <span id="noel-dem" style="font-size:12px;font-weight:500;color:rgba(248,247,245,0.75);"></span></div></div>' +
+    '<div style="font-size:18px;font-weight:700;color:var(--accent);">' + fmt(GIA_NOEL) + '</div><div style="font-size:13px;font-weight:600;color:#f8f7f5;">Còn <span class="noel-dem" style="font-variant-numeric:tabular-nums;color:var(--accent);"></span></div></div>' +
     '<a href="#" id="noel-btn" style="flex:none;background:var(--accent);color:#000;font-weight:700;font-size:14px;padding:11px 16px;border-radius:999px;text-decoration:none;">Đăng ký</a>';
   document.body.appendChild(bar);
   document.body.style.paddingBottom = '80px';
@@ -101,17 +107,13 @@
     e.preventDefault();
     if (dich) dich.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
-  if (dich && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (es) {
-      es.forEach(function (x) { bar.style.transform = x.isIntersecting ? 'translateY(110%)' : ''; });
-    }).observe(dich);
-  }
-  var dem = document.getElementById('noel-dem');
+  var dem = document.querySelectorAll('.noel-dem');
   function chay() {
     var con = HET - (q ? now : new Date());
     if (con <= 0) { location.reload(); return; }
     var h = Math.floor(con / 3600000), m = Math.floor(con / 60000) % 60, sg = Math.floor(con / 1000) % 60;
-    dem.textContent = 'còn ' + h + ':' + (m < 10 ? '0' : '') + m + ':' + (sg < 10 ? '0' : '') + sg;
+    var txt = h + ' giờ ' + (m < 10 ? '0' : '') + m + ' phút ' + (sg < 10 ? '0' : '') + sg + ' giây';
+    dem.forEach(function (x) { x.textContent = txt; });
   }
   chay(); if (!q) setInterval(chay, 1000);
 
