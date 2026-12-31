@@ -1258,7 +1258,25 @@
 })();
 </script>
 
-<script>window.goatcounter = { path: function () { return location.pathname; } };</script>
+<script>
+// Tách nguồn khách: thêm ?src=threads (bio, story, dm...) vào link. GoatCounter ghi last-day-<nguồn>
+(function () {
+  var src = (new URLSearchParams(location.search).get('src') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 30);
+  var duoi = src ? '-' + src : '';
+  window.goatcounter = { path: '/ig/last-day' + duoi };
+  document.querySelectorAll('[data-goatcounter-click]').forEach(function (b) { b.setAttribute('data-goatcounter-click', 'last-day-dang-ky' + duoi); });
+  var qr = document.querySelector('.payment-qr');
+  if (qr && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; }) && window.goatcounter.count) {
+        window.goatcounter.count({ path: 'last-day-thay-qr' + duoi, title: 'Thấy QR' + duoi, event: true });
+        io.disconnect();
+      }
+    }, { threshold: 0.4 });
+    io.observe(qr);
+  }
+})();
+</script>
 <script data-goatcounter="https://tracey.goatcounter.com/count"
         async src="https://gc.zgo.at/count.js"></script>
 <script>
