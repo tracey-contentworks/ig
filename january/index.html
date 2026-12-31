@@ -1113,11 +1113,11 @@
     </div>
 
     <div class="ladder" id="bang-tuan"></div>
-    <div class="ladder-close"><span>Sau 31/01</span><b>Đóng khoá</b></div>
+    <div class="ladder-close"><span>Sau 08/01</span><b>Đóng đợt này</b></div>
 
     <div class="why-close">
-      <p>Đợt tháng 1 bắt đầu từ 2.000.000đ, mỗi ngày tăng thêm 100.000đ. Bạn vào ngày nào thì giữ giá ngày đó.</p>
-      <p>Hết ngày 31/01, mình đóng khoá.</p>
+      <p>Đợt này bắt đầu từ 2.000.000đ, mỗi ngày tăng thêm 100.000đ. Bạn vào ngày nào thì giữ giá ngày đó.</p>
+      <p>Ngày 08/01 là ngày cuối. Qua ngày đó, đợt này đóng.</p>
     </div>
 
     <div class="price-box" style="margin-top: 40px;">
@@ -1224,8 +1224,8 @@
       <p class="payment-note">Bạn gửi bill qua Instagram, mình sẽ xác nhận và hẹn lịch coaching.</p>
     </div>
     <div class="closed-note" id="pay-closed" hidden>
-      <p id="dong-1">Khoá đã đóng.</p>
-      <p id="dong-2">Đợt tháng 1 đã kết thúc hết ngày 31/01. Cảm ơn bạn đã ghé trang.</p>
+      <p id="dong-1">Đợt này đã đóng.</p>
+      <p id="dong-2">Đợt này đã kết thúc hết ngày 08/01. Cảm ơn bạn đã ghé trang.</p>
     </div>
   </div>
 </div>
@@ -1238,10 +1238,10 @@
 </script>
 
 <script>
-// ===== Giá theo ngày: 01/01/2027 = 2.000.000đ, mỗi ngày +100.000đ, 31/01 = 5.000.000đ. Sau đó đóng khoá, tự ẩn QR =====
-// Trước 01/01: hiện giá mở bán, ẩn QR. Xem thử: ?ngay=2027-01-15
+// ===== Giá theo ngày: 01/01/2027 = 2.000.000đ, mỗi ngày +100.000đ, 08/01 = 2.700.000đ. Sau đó đóng đợt, tự ẩn QR =====
+// Trước 01/01: hiện giá mở bán, ẩn QR. Xem thử: ?ngay=2027-01-05
 var GIA_CU = [];
-var GIA = { y: 2027, m: 1, dStart: 1, dEnd: 31, base: 2000000, step: 100000, showPast: 3 };
+var GIA = { y: 2027, m: 1, dStart: 1, dEnd: 8, base: 2000000, step: 100000, showPast: 3 };
 
 function giaFmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + 'đ'; }
 function giaDay(d) { return (d < 10 ? '0' + d : d) + '/' + (GIA.m < 10 ? '0' + GIA.m : GIA.m); }
@@ -1276,14 +1276,14 @@ function giaRender(nay) {
   html += cu.slice(-GIA.showPast).join('');
   if (nay > e) return html;
   html += giaRow('now', nay < s ? 'mở bán' : 'hôm nay', t);
-  for (var m = t + 1; m < e && m <= t + 4; m++) html += giaRow('next', m === nay + 1 ? 'ngày mai' : 'sắp tới', m, '+100k');
-  if (t + 5 < e) html += '<div class="ladder-gap">mỗi ngày tăng thêm 100.000đ</div>';
+  for (var m = t + 1; m < e && m <= t + 7; m++) html += giaRow('next', m === nay + 1 ? 'ngày mai' : 'sắp tới', m, '+100k');
+  if (t + 8 < e) html += '<div class="ladder-gap">mỗi ngày tăng thêm 100.000đ</div>';
   if (t < e) html += giaRow('final', 'ngày cuối', e, '+100k');
   return html;
 }
 
 (function () {
-  // ?ngay=2027-01-15 để xem trước giá của một ngày bất kỳ
+  // ?ngay=2027-01-05 để xem trước giá của một ngày bất kỳ
   var q = new URLSearchParams(location.search).get('ngay');
   var now = q ? new Date(q + 'T12:00:00+07:00') : new Date();
   var nay = giaHomNay(now);
@@ -1297,15 +1297,15 @@ function giaRender(nay) {
     document.getElementById('gia-nay').textContent = 'Đã đóng';
     document.getElementById('pay-open').hidden = true;
     document.getElementById('pay-closed').hidden = false;
-    document.getElementById('gia-tuan').textContent = 'Khoá đã đóng sau 31/01';
-    document.getElementById('ads-compare').textContent = 'Khoá đã đóng sau 31/01.';
+    document.getElementById('gia-tuan').textContent = 'Đợt này đã đóng sau 08/01';
+    document.getElementById('ads-compare').textContent = 'Đợt này đã đóng sau 08/01.';
     return;
   }
 
   if (nay < GIA.dStart) {
     document.getElementById('gia-tuan').textContent = 'Mở đăng ký từ 01/01';
     document.getElementById('dong-1').textContent = 'Chưa mở đăng ký.';
-    document.getElementById('dong-2').textContent = 'Đợt tháng 1 mở từ 0 giờ ngày 01/01.';
+    document.getElementById('dong-2').textContent = 'Đợt này mở từ 0 giờ ngày 01/01.';
     document.getElementById('pay-open').hidden = true;
     document.getElementById('pay-closed').hidden = false;
     return;
